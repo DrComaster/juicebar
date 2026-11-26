@@ -24,6 +24,7 @@ const BrandStyle kBrands[] = {
     { Accent::Jbl,          L"JBL",          { 255,  61,   0 }, { 204,  52,   0 } },  // #FF3D00
     { Accent::CoolerMaster, L"Cooler Master",{ 157, 107, 255 }, { 106,  43, 217 } },  // purple
     { Accent::Steam,        L"Steam",        {  26, 159, 255 }, {  11, 111, 191 } },  // #1A9FFF
+    { Accent::Lamzu,        L"Lamzu",        {  78, 51, 78 }, {  300, 21, 25 } },  // #1A9FFF
 };
 
 std::wstring Lower(std::wstring s) {
@@ -61,6 +62,7 @@ const KeyRule kKeys[] = {
     { L"jbl:", Accent::Jbl },
     { L"coolermaster:", Accent::CoolerMaster },
     { L"steam:", Accent::Steam },
+    { L"lamzu:", Accent::Lamzu },
 };
 
 // Vendor ids that only one of these brands uses. Shared ones are left to the name check:
@@ -80,6 +82,7 @@ const VidRule kVids[] = {
     { 0x0ECB, Accent::Jbl },
     { 0x2516, Accent::CoolerMaster },
     { 0x28DE, Accent::Steam },
+    { 0x37b0, Accent::Lamzu },
 };
 
 enum class How { Contains, Word, Prefix, Exact };
@@ -110,6 +113,7 @@ const NameRule kNames[] = {
     { L"jbl", How::Word, Accent::Jbl },
     { L"cooler master", How::Contains, Accent::CoolerMaster }, { L"coolermaster", How::Contains, Accent::CoolerMaster },
     { L"steam controller", How::Contains, Accent::Steam },
+    { L"lamzu maya x", How::Contains, Accent::Lamzu },
 };
 
 bool Matches(const std::wstring& n, const NameRule& r) {
